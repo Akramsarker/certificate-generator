@@ -27,12 +27,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Update Name
     nameInput.addEventListener('input', (e) => {
-        nameDisplay.textContent = e.target.value || 'মোঃ নুর';
+        nameDisplay.textContent = e.target.value || 'মোঃ আকরাম সেখ';
     });
 
     // Update Registration Number
     regNumInput.addEventListener('input', (e) => {
-        const val = e.target.value || '214';
+        const val = e.target.value || '২৩০';
         // Badge keeps original input style (maybe English)
         badgeRegNum.textContent = val;
         // Bottom card converts to Bengali numbers
@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Update Batch
     batchInput.addEventListener('input', (e) => {
-        const val = e.target.value || '২০২৩';
+        const val = e.target.value || '২০১৮';
         batchDisplay.textContent = convertToBengaliNumber(val);
     });
 
@@ -50,7 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const file = e.target.files[0];
         if (file) {
             const reader = new FileReader();
-            reader.onload = function(event) {
+            reader.onload = function (event) {
                 const profileContainer = document.getElementById('profileContainer');
                 profileContainer.style.backgroundImage = `url('${event.target.result}')`;
             }
@@ -76,7 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const link = document.createElement('a');
             link.download = `Certificate_${nameInput.value || 'User'}.png`;
             link.href = canvas.toDataURL('image/png');
-            
+
             // Trigger download
             document.body.appendChild(link);
             link.click();
