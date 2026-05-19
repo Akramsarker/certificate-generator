@@ -113,7 +113,10 @@ body {
     border-radius: 50%;
     background-color: #3498db;
     /* Default bg if no image */
-    border: none;
+    border: 5px solid #ffffff;
+    /* white inner gap */
+    box-shadow: 0 0 0 5px #1565C0;
+    /* vivid royal blue outer ring */
     overflow: hidden;
     z-index: 10;
     background-size: cover;
