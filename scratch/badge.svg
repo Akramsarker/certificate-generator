@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="280" viewBox="0 0 100 140">
+  <!-- Ribbons -->
+  <polygon points="25,60 50,60 45,120 27,105 10,120" fill="#001858" />
+  <polygon points="50,60 75,60 90,120 73,105 55,120" fill="#001858" />
+  
+  <!-- Scalloped Edge -->
+  <circle cx="50" cy="50" r="42" fill="#001858" />
+  <circle cx="50" cy="50" r="42" fill="none" stroke="#001858" stroke-width="10" stroke-dasharray="0 10.99557" stroke-linecap="round" />
+  
+  <!-- Gold Inner Circle -->
+  <circle cx="50" cy="50" r="38" fill="url(#goldGrad)" stroke="#e4b54e" stroke-width="2" />
+  
+  <!-- Gold Gradient Defs -->
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fee17a" />
+      <stop offset="50%" stop-color="#f2c554" />
+      <stop offset="100%" stop-color="#d69b2d" />
+    </linearGradient>
+  </defs>
+</svg>
