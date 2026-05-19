@@ -65,31 +65,62 @@ document.addEventListener('DOMContentLoaded', () => {
         downloadBtn.textContent = 'Generating...';
         downloadBtn.disabled = true;
 
-        // html2canvas configuration
-        html2canvas(certificate, {
-            scale: 2, // High resolution
-            useCORS: true,
-            backgroundColor: '#f7faff',
-            logging: false
-        }).then(canvas => {
-            // Create a temporary link element
-            const link = document.createElement('a');
-            link.download = `Certificate_${nameInput.value || 'User'}.png`;
-            link.href = canvas.toDataURL('image/png');
+        const scaler = document.querySelector('.certificate-scaler');
+        let originalTransform = "";
+        let originalMarginBottom = "";
 
-            // Trigger download
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
+        if (scaler) {
+            // Store active scaling styles
+            originalTransform = scaler.style.transform;
+            originalMarginBottom = scaler.style.marginBottom;
 
-            // Reset button
-            downloadBtn.textContent = originalText;
-            downloadBtn.disabled = false;
-        }).catch(err => {
-            console.error('Error generating image:', err);
-            alert('Failed to generate image. Please try again.');
-            downloadBtn.textContent = originalText;
-            downloadBtn.disabled = false;
-        });
+            // Reset scale temporarily so html2canvas renders at full 100% resolution
+            scaler.style.transform = 'none';
+            scaler.style.marginBottom = '0';
+        }
+
+        // Small delay to let browser reflow lay out the full size element
+        setTimeout(() => {
+            html2canvas(certificate, {
+                scale: 2, // High resolution
+                useCORS: true,
+                backgroundColor: null,
+                logging: false,
+                windowWidth: 600,  // consistent layout window size
+                windowHeight: 657
+            }).then(canvas => {
+                // Create a temporary link element
+                const link = document.createElement('a');
+                link.download = `Certificate_${nameInput.value || 'User'}.png`;
+                link.href = canvas.toDataURL('image/png');
+
+                // Trigger download
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                // Restore scaling styles
+                if (scaler) {
+                    scaler.style.transform = originalTransform;
+                    scaler.style.marginBottom = originalMarginBottom;
+                }
+
+                // Reset button
+                downloadBtn.textContent = originalText;
+                downloadBtn.disabled = false;
+            }).catch(err => {
+                console.error('Error generating image:', err);
+                alert('Failed to generate image. Please try again.');
+
+                // Restore scaling styles in case of error
+                if (scaler) {
+                    scaler.style.transform = originalTransform;
+                    scaler.style.marginBottom = originalMarginBottom;
+                }
+
+                downloadBtn.textContent = originalText;
+                downloadBtn.disabled = false;
+            });
+        }, 100);
     });
 });

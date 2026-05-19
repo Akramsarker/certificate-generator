@@ -102,26 +102,34 @@ body {
 }
 
 /* Overlays */
-.overlay-profile {
+.overlay-profile-outer {
     position: absolute;
-    top: 30.4%;
+    top: 29.6%;
     /* Precisely aligned to the original photo */
     left: 50%;
     transform: translateX(-50%);
+    width: 270px;
+    height: 270px;
+    border-radius: 50%;
+    background-color: #1565C0;          /* vivid royal blue outer ring */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.overlay-profile {
     width: 260px;
     height: 260px;
     border-radius: 50%;
     background-color: #3498db;
     /* Default bg if no image */
-    border: 5px solid #ffffff;
-    /* white inner gap */
-    box-shadow: 0 0 0 5px #1565C0;
-    /* vivid royal blue outer ring */
+    border: 5px solid #ffffff;          /* white inner gap */
     overflow: hidden;
-    z-index: 10;
     background-size: cover;
     background-position: center;
 }
+
 
 /* ── Medal Badge ── */
 .overlay-badge {
@@ -269,14 +277,57 @@ body {
     margin: 0 2rem;
 }
 
+@media (max-width: 1100px) {
+    .container { gap: 20px; padding: 20px; }
+    .sidebar { min-width: 260px; }
+}
+
+/* Tablet: stack vertically */
 @media (max-width: 900px) {
     .container {
         flex-direction: column;
         align-items: center;
+        padding: 20px;
     }
-
+    .sidebar {
+        width: 100%;
+        min-width: unset;
+        max-width: 560px;
+    }
     .preview-area {
         width: 100%;
-        overflow-x: auto;
+        display: flex;
+        justify-content: center;
+        overflow: visible;
+    }
+    .certificate-scaler {
+        transform-origin: top center;
+        transform: scale(0.85);
+        margin-bottom: -98px;
+    }
+}
+
+@media (max-width: 680px) {
+    .certificate-scaler {
+        transform: scale(0.65);
+        margin-bottom: -230px;
+    }
+}
+
+@media (max-width: 500px) {
+    body { padding: 10px; }
+    .container { padding: 15px; border-radius: 8px; }
+    .form-group input { font-size: 14px; padding: 10px; }
+    .download-btn { font-size: 16px; padding: 12px; }
+    .certificate-scaler {
+        transform: scale(0.48);
+        margin-bottom: -342px;
+    }
+}
+
+@media (max-width: 360px) {
+    .certificate-scaler {
+        transform: scale(0.38);
+        margin-bottom: -408px;
     }
 }
