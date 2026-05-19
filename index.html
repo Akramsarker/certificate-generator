@@ -47,18 +47,44 @@
 
                 <!-- Registration Badge Overlay -->
                 <div class="overlay-badge">
-                    <div class="badge-ribbon-wrap">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 97 90" width="97" height="90">
-                            <polygon points="0,0 46,0 46,76 23,90 0,76" fill="#2548a8" />
-                            <polygon points="51,0 97,0 97,76 74,90 51,76" fill="#1a3a8a" />
-                        </svg>
-                    </div>
+                    <!-- Full SVG badge: rosette + medal rings + ribbon tails -->
+                    <svg class="badge-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 210" width="130" height="210">
+                        <defs>
+                            <radialGradient id="goldFill" cx="35%" cy="32%" r="65%">
+                                <stop offset="0%"  stop-color="#fffde0"/>
+                                <stop offset="22%" stop-color="#f9d423"/>
+                                <stop offset="55%" stop-color="#e8a800"/>
+                                <stop offset="80%" stop-color="#b87000"/>
+                                <stop offset="100%" stop-color="#8a4e00"/>
+                            </radialGradient>
+                        </defs>
+
+                        <!-- Ribbon tails (behind rosette, gap=2px) -->
+                        <polygon points="28,65 62,65 62,205 45,187 28,205" fill="#1535a0"/>
+                        <polygon points="68,65 102,65 102,205 85,187 68,205" fill="#0d2260"/>
+
+                        <!-- Rosette: 24-scallop smooth star (r_outer=63, r_inner=54) -->
+                        <polygon fill="#1535a0"
+                            points="65,2 72,11.5 81,4 86,15 96,10 98,22 110,20 108,32 120,34 115,44 126,49 118,58 128,65 118,72 126,81 115,86 120,97 108,98 110,110 98,108 96,120 86,115 81,126 72,118 65,128 58,118 49,126 44,115 34,120 32,108 20,110 22,98 10,97 15,86 4,81 12,72 2,65 12,58 4,49 15,44 10,34 22,32 20,20 32,22 34,10 44,15 49,4 58,11.5"/>
+
+                        <!-- Medal outer dark ring -->
+                        <circle cx="65" cy="65" r="53" fill="#0d2260"/>
+                        <!-- Medal gold ring -->
+                        <circle cx="65" cy="65" r="50" fill="#d4a017"/>
+                        <!-- Medal inner dark ring -->
+                        <circle cx="65" cy="65" r="46" fill="#0d2260"/>
+                        <!-- Medal gold body -->
+                        <circle cx="65" cy="65" r="42" fill="url(#goldFill)"/>
+                    </svg>
+
+                    <!-- Text overlay on medal -->
                     <div class="badge-content">
                         <div class="badge-title">রেজিস্ট্রেশন<br>নং</div>
                         <div class="badge-number" id="badgeRegNum">২৩০</div>
                         <div class="badge-stars">★★★</div>
                     </div>
                 </div>
+
 
                 <!-- Name Box Overlay -->
                 <div class="overlay-name">

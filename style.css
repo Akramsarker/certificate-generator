@@ -120,49 +120,37 @@ body {
     background-position: center;
 }
 
-
 /* ── Medal Badge ── */
 .overlay-badge {
     position: absolute;
-    top: 32%;
-    right: 13%;
-    width: 108px;
-    height: 172px;
+    top: 31%;
+    right: 11%;
+    width: 130px;
+    height: 210px;
     z-index: 15;
 }
 
-/* Gold medal circle — sits on top */
-.badge-content {
+.badge-svg {
     position: absolute;
     top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%,
-            #fffde0 0%, #f9d423 20%, #e8a800 50%, #b87000 80%, #8a4e00 100%);
-    border: 6px solid #0d2260;
+    left: 0;
+    z-index: 1;
+    display: block;
+}
+
+/* Text sits centered on the gold circle (medal center = 65px from top) */
+.badge-content {
+    position: absolute;
+    top: 65px;
+    left: 65px;
+    transform: translate(-50%, -50%);
+    width: 80px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
-    box-shadow:
-        0 0 0 3px #f5c518,
-        0 0 0 7px #0d2260,
-        0 6px 20px rgba(0, 0, 0, 0.5);
     z-index: 2;
-}
-
-/* Ribbon behind medal */
-.badge-ribbon-wrap {
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 1;
-    line-height: 0;
 }
 
 .badge-title {
@@ -177,7 +165,6 @@ body {
     font-size: 22px;
     font-weight: 900;
     line-height: 1.1;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
 }
 
 .badge-stars {
